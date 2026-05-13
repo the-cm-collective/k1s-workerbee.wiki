@@ -59,8 +59,16 @@ The default global dashboard is:
 https://dashboard.workerbee.localhost:19443/
 ```
 
+The dashboard exposes the active WorkerBee Caddy CA under the same host:
+
+```text
+https://dashboard.workerbee.localhost:19443/workerbee-ca.crt
+https://dashboard.workerbee.localhost:19443/workerbee-ca.sha256
+```
+
 If the browser does not trust the dashboard certificate, either continue with
-explicit browser override for local testing or install the local CA explicitly:
+an explicit browser override for local testing, download the CA from the
+dashboard, or export and install the local CA explicitly:
 
 ```bash
 workerbee ingress ca --output workerbee-ca.crt

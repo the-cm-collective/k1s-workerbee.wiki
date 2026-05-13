@@ -144,6 +144,13 @@ workerbee ingress status
 workerbee ingress status --json
 ```
 
+Download the active dashboard CA from the global dashboard:
+
+```text
+https://dashboard.workerbee.localhost:19443/workerbee-ca.crt
+https://dashboard.workerbee.localhost:19443/workerbee-ca.sha256
+```
+
 Export the CA:
 
 ```bash

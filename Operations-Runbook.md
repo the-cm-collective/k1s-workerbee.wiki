@@ -20,9 +20,9 @@ workerbee mcp status --json
 workerbee ingress status --json
 ```
 
-The MCP status output includes the global dashboard URL, CA export/trust
-commands, LAN CA download URL when applicable, DNS listen information when DNS
-is enabled, running state, and state root.
+The MCP status output includes the global dashboard URL, dashboard CA download
+URL, CA export/trust commands, LAN CA download URL when applicable, DNS listen
+information when DNS is enabled, running state, and state root.
 
 ## Restart MCP Cleanly
 
@@ -84,9 +84,11 @@ Reset project workloads and generated artifacts:
 workerbee reset
 ```
 
-The global dashboard can also start, stop, delete, or inspect projects. Delete
-means stop, purge project runtime/state, unregister the project from the global
-dashboard, and resync Caddy imports.
+The global dashboard can also start, stop, delete, or inspect projects. Row
+actions target only that row. Selected actions require checked projects. All
+actions intentionally ignore the current checkbox selection. Delete means stop,
+purge project runtime/state, unregister the project from the global dashboard,
+and resync Caddy imports.
 
 ## Runtime Cleanup
 
@@ -118,6 +120,17 @@ Export the active Caddy CA:
 ```bash
 workerbee ingress ca --output workerbee-ca.crt
 ```
+
+Download the active Caddy CA from the global dashboard:
+
+```text
+https://dashboard.workerbee.localhost:19443/workerbee-ca.crt
+https://dashboard.workerbee.localhost:19443/workerbee-ca.sha256
+```
+
+The dashboard CA URL is available in loopback and LAN modes. The separate plain
+HTTP LAN CA URL is only published when LAN ingress is explicitly enabled, and is
+intended for other devices that cannot yet trust WorkerBee HTTPS.
 
 Install host system trust:
 

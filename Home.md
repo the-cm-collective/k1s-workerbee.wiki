@@ -29,10 +29,10 @@ operations too.
 ## Core Capabilities
 
 - Shared local MCP daemon with project-scoped state and lifecycle controls.
-- Global dashboard with project controls, ingress state, DNS state, and CA command guidance.
+- Global dashboard with project controls, ingress state, DNS state, and CA download guidance.
 - Local HTTPS ingress through Caddy for `*.workerbee.localhost`.
 - Explicit LAN ingress with optional WorkerBee DNS forwarding for local devices.
-- Explicit CA export, system trust, browser NSS trust, and LAN CA download workflows.
+- Dashboard CA download, explicit CA export, system trust, browser NSS trust, and LAN CA download workflows.
 - Native k1s manifest staging, local deploy, remote k1s deploy, and bundle export.
 - Image builds, status, logs, bounded exec, HTTPS probes, cleanup, and security review.
 - Advanced direct containerd profiles for k1s controller/runtime development.

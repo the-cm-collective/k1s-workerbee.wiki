@@ -86,10 +86,18 @@ workerbee mcp restart \
   --ingress-dns-answer 192.168.1.23
 ```
 
-## CA Download in LAN Mode
+## CA Downloads
 
-The CA certificate is public certificate material. WorkerBee exposes a plain
-HTTP CA download endpoint only in explicit LAN mode.
+The CA certificate is public certificate material. The global dashboard exposes
+the active CA over the dashboard HTTPS host in every ingress mode:
+
+```text
+https://dashboard.workerbee.localhost:19443/workerbee-ca.crt
+https://dashboard.workerbee.localhost:19443/workerbee-ca.sha256
+```
+
+In explicit LAN mode, WorkerBee also exposes a plain HTTP CA download endpoint
+for other devices that cannot yet trust WorkerBee HTTPS.
 
 With DNS enabled, the default URL is:
 
@@ -117,7 +125,9 @@ curl -fsSL http://ca.workerbee.home.arpa:19080/workerbee-ca.crt -o workerbee-ca.
 
 `workerbee mcp status`, `workerbee ingress status`, and
 `workerbee_v1_ingress_status` print or return the exact CA export, trust, and
-LAN download commands for the active mode.
+download fields for the active mode. The `ca_download_url` field is the LAN
+HTTP URL when LAN mode is enabled. The dashboard CA fields point at the global
+dashboard host.
 
 ## Host Firewall
 

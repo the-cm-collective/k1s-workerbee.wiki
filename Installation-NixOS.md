@@ -69,11 +69,49 @@ security.pki.certificates = [
 ];
 ```
 
-Rebuild with your normal NixOS process. For browser-only trust, installing into
-the NSS database can be more convenient:
+Rebuild with your normal NixOS process. For browser-only trust, Chrome and
+Chromium on Linux may read a user NSS database instead of NixOS system trust.
+`workerbee trust install --target nss` works only when `certutil` is available
+in the WorkerBee shell:
 
 ```bash
 workerbee trust install --target nss
+```
+
+If `workerbee trust status` reports `certutil: null`, use `nssTools` and install
+the active WorkerBee CA into both common Chrome NSS locations:
+
+```bash
+export CA=/tmp/workerbee-containerd-verify/global/caddy-local-root.crt
+
+nix shell nixpkgs#nssTools -c bash -lc '
+set -euo pipefail
+pw="$(mktemp)"
+: > "$pw"
+trap "rm -f \"$pw\"" EXIT
+
+for db in "$HOME/.local/share/pki/nssdb" "$HOME/.pki/nssdb"; do
+  mkdir -p "$db"
+  certutil -N -d "sql:$db" --empty-password 2>/dev/null || true
+  certutil -D -d "sql:$db" -n "WorkerBee Caddy Local Root" 2>/dev/null || true
+  certutil -A -d "sql:$db" -f "$pw" -t "C,," \
+    -n "WorkerBee Caddy Local Root" \
+    -i "$CA"
+  certutil -L -d "sql:$db" -n "WorkerBee Caddy Local Root"
+done
+'
+```
+
+`--empty-password` is suitable for a dev-only user NSS DB that stores only local
+development CA trust. It does not expose WorkerBee's private CA key. If an
+existing NSS DB prompts for a password or PIN, that prompt is for the existing
+user NSS DB, not WorkerBee. Either enter the existing NSS DB password or back up
+and recreate the user NSS DB if it only contains disposable dev certificates.
+
+After changing NSS trust, fully quit Chrome or Chromium before retesting:
+
+```bash
+pkill -f 'chrome|chromium' || true
 ```
 
 ## LAN DNS and Privileged Ports
