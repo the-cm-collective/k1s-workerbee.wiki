@@ -27,11 +27,24 @@ is enabled, running state, and state root.
 ## Restart MCP Cleanly
 
 Use restart when changing ingress exposure, domain, bind address, CA port, DNS
-mode, DNS bind address, DNS port, or DNS answer:
+mode, DNS bind address, DNS port, DNS answer, or other daemon options:
 
 ```bash
 workerbee mcp restart
 ```
+
+After rebuilding WorkerBee packages or the local k1s runtime wheelhouse, stop
+the old daemon before reinstalling and refresh sudo before startup:
+
+```bash
+workerbee mcp stop
+scripts/build_wheelhouse.sh --k1s-root ../k1s --out dist/workerbee-wheelhouse
+uv pip install --python .venv -e '.[dev]' --find-links dist/workerbee-wheelhouse --force-reinstall
+sudo -v && workerbee mcp start
+```
+
+Use this rebuild sequence instead of plain `mcp restart` when the installed code
+or runtime wheelhouse changed.
 
 For LAN ingress:
 

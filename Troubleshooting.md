@@ -135,6 +135,61 @@ workerbee project mode start
 
 Then start or deploy again.
 
+## Control Plane Running but No App Workload Deployed
+
+If project status says the control plane is running but no app workload is
+deployed, continue the manifest workflow instead of stopping after MCP or
+project start:
+
+```bash
+workerbee manifest prepare --name app --template frontend-api-store
+workerbee manifest validate --stage app
+workerbee manifest deploy-local --stage app
+```
+
+For existing stages, skip prepare and validate/deploy the stage you already have.
+
+## Degraded or Orphaned Workloads
+
+Inspect detailed app status:
+
+```bash
+workerbee project status --json
+workerbee logs <app>
+```
+
+If status reports orphaned workloads that are absent from the current stage,
+prune them with an explicit deploy:
+
+```bash
+workerbee manifest deploy-local --stage app --prune
+```
+
+Use prune only after confirming the stale workloads should no longer exist.
+
+## Kubernetes Manifest Validation Fails
+
+WorkerBee local Kubernetes apply supports one workload per file with optional
+Service or Ingress documents. Multi-container pods and initContainers are
+rejected because local apply maps one pod container to one k1s workload.
+
+Split sidecars, workers, and initialization into separate workload manifests for
+local WorkerBee deploys. If validation warns about Kubernetes `command`/`args`
+entrypoint semantics, verify the image entrypoint before relying on shell
+command overrides.
+
+## Logs for Failed Jobs
+
+Start with normal logs:
+
+```bash
+workerbee logs <app> --tail 100
+```
+
+When no running container exists, WorkerBee falls back to matching exited
+containers by default. Use `--no-include-exited` only when you want to ignore
+exited containers.
+
 ## Runtime Resources Are Stale
 
 Inspect first:

@@ -35,6 +35,20 @@ python -m pip install -e ".[dev]"
 workerbee doctor
 ```
 
+When rebuilding WorkerBee packages against a sibling k1s checkout and
+restarting the normal background MCP daemon, use:
+
+```bash
+workerbee mcp stop
+scripts/build_wheelhouse.sh --k1s-root ../k1s --out dist/workerbee-wheelhouse
+uv pip install --python .venv -e '.[dev]' --find-links dist/workerbee-wheelhouse --force-reinstall
+sudo -v && workerbee mcp start
+```
+
+This keeps the old MCP process from serving stale code, refreshes the editable
+install against the rebuilt runtime wheelhouse, and gives direct-containerd
+`sudo-helper` a current sudo credential before startup.
+
 Without Nix:
 
 ```bash
@@ -107,6 +121,10 @@ Through MCP, agents can use:
 - `workerbee_v1_profile_workload_status`
 - `workerbee_v1_profile_workload_validate`
 
+For the copy/paste validation ladder from a sibling k1s agent shell, including
+preflight, all-profile startup checks, realtime workload validation, evidence
+capture, and cleanup, use [[Direct Containerd k1s Profile Validation|Direct-Containerd-k1s-Profile-Validation]].
+
 ## Ingress for Profiles
 
 When the MCP daemon is running, profile dashboards and API shims are published
@@ -134,6 +152,11 @@ workerbee mcp restart
 
 This avoids state collisions between branches. Use `workerbee projects` and the
 global dashboard to inspect which project belongs to which branch.
+
+Use `workerbee mcp restart` for daemon option changes or editable source reloads.
+After rebuilding WorkerBee packages or the local k1s runtime wheelhouse, use the
+stop, wheelhouse build, force-reinstall, sudo-refresh, and start sequence from
+Development Shell.
 
 ## Test Commands
 

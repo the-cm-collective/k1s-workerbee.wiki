@@ -17,6 +17,22 @@ The shell provides Python 3.11, `uv`, `ruff`, `curl`, `jq`, OpenSSL, Node.js,
 and Linux packages used by advanced direct-containerd workflows such as
 `nerdctl` and CNI plugins.
 
+## Rebuild WorkerBee and Restart MCP
+
+When rebuilding WorkerBee from a sibling `../k1s` checkout, stop the background
+daemon before reinstalling and refresh sudo before starting it again:
+
+```bash
+workerbee mcp stop
+scripts/build_wheelhouse.sh --k1s-root ../k1s --out dist/workerbee-wheelhouse
+uv pip install --python .venv -e '.[dev]' --find-links dist/workerbee-wheelhouse --force-reinstall
+sudo -v && workerbee mcp start
+```
+
+Stopping first prevents the old MCP process from serving stale in-process code.
+`--force-reinstall` refreshes the editable install against the rebuilt local
+wheelhouse, and `sudo -v` avoids direct-containerd `sudo-helper` startup stalls.
+
 ## Container Runtime
 
 For normal WorkerBee app validation, use Podman or Docker.

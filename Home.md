@@ -23,6 +23,7 @@ operations too.
 - [[LAN Ingress, DNS, and CA|LAN-Ingress-DNS-and-CA]]: explicit LAN mode, WorkerBee DNS, CA download, and device setup.
 - [[Advanced Operations|Advanced-Operations]]: runtime selection, containerd privilege, remote k1s deploy, and artifact handoff.
 - [[Advanced k1s Development|Advanced-k1s-Development]]: sibling k1s checkouts, direct containerd profiles, and profile validation.
+- [[Direct Containerd k1s Profile Validation|Direct-Containerd-k1s-Profile-Validation]]: copy/paste ops pattern for validating WorkerBee profiles from a sibling k1s agent shell.
 - [[Troubleshooting|Troubleshooting]]: common failures and the first commands to run.
 
 ## Core Capabilities

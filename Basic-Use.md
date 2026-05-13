@@ -92,6 +92,18 @@ Deploy locally:
 workerbee manifest deploy-local --stage app
 ```
 
+Deploy output includes app workload status. Ready workloads are reported
+separately from degraded workloads, orphaned workloads from a previous stage,
+and the case where the control plane is running but no app workload has been
+deployed yet.
+
+If deploy reports orphaned workloads that are no longer declared by the current
+stage, rerun deploy with explicit pruning:
+
+```bash
+workerbee manifest deploy-local --stage app --prune
+```
+
 Export handoff artifacts:
 
 ```bash
@@ -109,6 +121,10 @@ directory returned by prepare.
 workerbee logs api --tail 100
 workerbee exec api -- sh -c 'id && env | sort'
 ```
+
+`workerbee logs` falls back to matching exited containers by default when no
+running container has logs, which is useful for failed jobs. Use
+`--no-include-exited` when you only want running-container logs.
 
 Use bounded exec for diagnostics. Do not use it as a hidden deployment step.
 
