@@ -20,6 +20,26 @@ For source development, WorkerBee can explicitly use a sibling `../k1s`
 checkout. See [[Advanced k1s Development|Advanced-k1s-Development]] for that
 path.
 
+## Release Channel Selection
+
+Use the stable `latest` release URL for ordinary installs:
+
+```bash
+curl -fsSL https://github.com/the-cm-collective/k1s-workerbee/releases/latest/download/install-workerbee.sh | sh
+```
+
+Use an explicit tag when you need to pin a stable release:
+
+```bash
+curl -fsSL https://github.com/the-cm-collective/k1s-workerbee/releases/download/v1.0.0/install-workerbee.sh | sh
+```
+
+Dev-channel candidates should also use explicit tag URLs so they do not fall
+back to the latest stable release.
+
+See [[Release Channels and Artifacts|Release-Channels-and-Artifacts]] for the
+artifact contract and clean install smoke.
+
 ## Stable Package Setup
 
 ```bash
@@ -30,7 +50,7 @@ python -m pip check
 workerbee doctor
 ```
 
-The [WorkerBee v1](WorkerBee-v1) page also documents the sealed offline
+The [[WorkerBee v1|WorkerBee-v1]] page also documents the sealed offline
 wheelhouse and transactional standalone installer.
 
 ## Source Checkout Setup

@@ -193,3 +193,41 @@ Agents should prefer MCP tools for runtime behavior:
 Use local shell commands for repo edits and ordinary unit tests. Use WorkerBee
 MCP for image builds, manifest staging, deploy, runtime probes, security review,
 and dashboard URLs.
+
+## Release Validation Gates
+
+Before publishing a WorkerBee dev-channel release, run the source gates from the
+public checkout:
+
+```bash
+ruff check .
+.venv/bin/python -m pytest
+.venv/bin/python scripts/dev/ai_fabric_lab.py validate
+.venv/bin/python scripts/dev/ai_fabric_lab.py validate --stage examples/ai-fabric-lab/stage-plumbing
+```
+
+Confirm version metadata and the pinned runtime dependency agree:
+
+```bash
+python3.11 - <<'PY'
+import tomllib
+from pathlib import Path
+
+project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
+print(project["version"])
+print([dep for dep in project["dependencies"] if dep.startswith("k1s-workerbee-runtime")][0])
+PY
+```
+
+Build release artifacts after the gates pass:
+
+```bash
+rm -rf dist/workerbee-wheelhouse dist/workerbee-wheelhouse.tar.gz
+scripts/build_wheelhouse.sh --k1s-root ../k1s --out dist/workerbee-wheelhouse
+cp scripts/install-workerbee.sh dist/install-workerbee.sh
+(cd dist && sha256sum install-workerbee.sh workerbee-wheelhouse.tar.gz > SHA256SUMS)
+```
+
+For a dev-channel release, publish the artifacts under the explicit tag and use
+the tagged install URL. Keep `/releases/latest/download/` for the stable
+channel unless the dev release is intentionally promoted as latest.

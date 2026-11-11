@@ -16,6 +16,44 @@ workerbee mcp status --json
 workerbee ingress status --json
 ```
 
+## WorkerBee Version Looks Stale After Checkout Update
+
+If `workerbee --version` or an import check reports an older version than
+`pyproject.toml`, the editable environment or background MCP daemon is serving
+stale code.
+
+Check the source version:
+
+```bash
+python3.11 - <<'PY'
+import tomllib
+from pathlib import Path
+print(tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"])
+PY
+```
+
+Check the imported package:
+
+```bash
+.venv/bin/python - <<'PY'
+import workerbee
+print(workerbee.__version__)
+print(workerbee.__file__)
+PY
+```
+
+Refresh the editable install and runtime wheelhouse:
+
+```bash
+workerbee mcp stop
+scripts/build_wheelhouse.sh --k1s-root ../k1s --out dist/workerbee-wheelhouse
+uv pip install --python .venv -e '.[dev]' --find-links dist/workerbee-wheelhouse --force-reinstall
+sudo -v && workerbee mcp start
+```
+
+If the import still points outside the checkout, inspect the active `PATH`,
+`VIRTUAL_ENV`, and `python -m pip show k1s-workerbee` output.
+
 ## MCP Is Not Running
 
 Start or restart:

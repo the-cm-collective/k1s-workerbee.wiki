@@ -129,6 +129,11 @@ For the copy/paste validation ladder from a sibling k1s agent shell, including
 preflight, all-profile startup checks, realtime workload validation, evidence
 capture, and cleanup, use [[Direct Containerd k1s Profile Validation|Direct-Containerd-k1s-Profile-Validation]].
 
+For external core and edge-cell work, use
+[[Edge Link and AI Max Simulation|Edge-Link-and-AI-Max-Simulation]]. That page
+covers the corrected 4-node AI Max cell model, multi-cell simulation metadata,
+and edge-link evidence checks.
+
 ## Ingress for Profiles
 
 When the MCP daemon is running, profile dashboards and API shims are published

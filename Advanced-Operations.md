@@ -192,6 +192,50 @@ workerbee manifest deploy-k1s \
   --allow-remote-secretrefs
 ```
 
+## External k1s Edge Link
+
+Use `edge-link` when the WorkerBee host should act as a short-lived edge site
+for an already running k1s core. The command can read bootstrap data from a
+MicroK8s lab stack or from an explicit external-core bundle.
+
+MicroK8s lab bootstrap example:
+
+```bash
+workerbee --runtime containerd --containerd-privilege sudo-helper \
+  --project wb-edge \
+  edge-link start \
+  --k1s-root ../k1s \
+  --from-microk8s \
+  --release k1s-dev \
+  --namespace k1s-dev \
+  --site-id workerbee-edge \
+  --node-id workerbee-gateway \
+  --cell-node-count 3
+```
+
+Status, validation, and cleanup:
+
+```bash
+workerbee --runtime containerd --project wb-edge edge-link status --k1s-root ../k1s
+workerbee --runtime containerd --project wb-edge edge-link validate --k1s-root ../k1s
+workerbee --runtime containerd --project wb-edge edge-link stop --k1s-root ../k1s --purge
+```
+
+The corrected AI Max cell model is one gateway plus three cell nodes. Pass
+`--cell-node-count 3` to opt into that 4-node simulation. Use
+`--fabric-cell-count 1`, `2`, `4`, or `8` when validating multi-cell metadata
+on a simulated LAN scope. See [[Edge Link and AI Max Simulation|Edge-Link-and-AI-Max-Simulation]]
+for the complete runbook and evidence fields.
+
+## OpenStack Lite Public-Safe Contracts
+
+WorkerBee public releases may include OpenStack Lite contract fixtures that are
+safe for OSS validation. These fixtures document route parity, dashboard
+fixtures, disabled routes, redacted refresh, dossier reporting, and target
+import dry-run behavior. They do not include private SaaS/Horizon controllers,
+tenant lifecycle services, partner proof harnesses, or enterprise observability
+bridges.
+
 ## Bundle Handoff
 
 Export native k1s:
