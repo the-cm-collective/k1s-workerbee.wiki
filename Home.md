@@ -12,6 +12,7 @@ operations too.
 ## Start Here
 
 - [[Getting Started|Getting-Started]]: install, start MCP, connect an agent, and run the first project.
+- [[WorkerBee v1|WorkerBee-v1]]: stable package, provider, installer, evidence, and scenario boundaries.
 - [[Installation: NixOS|Installation-NixOS]]: Nix developer shell and NixOS trust guidance.
 - [[Installation: Debian and Ubuntu|Installation-Debian-Ubuntu]]: apt prerequisites, Python environment, and runtime setup.
 - [[macOS Best Effort|macOS-Best-Effort]]: source install, Docker or Podman, trust store notes, and unsupported edges.

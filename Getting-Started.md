@@ -14,9 +14,24 @@ WorkerBee needs:
 - Optional: `certutil` for browser NSS trust stores.
 - Optional Linux-only advanced path: `containerd`, `nerdctl`, and CNI plugins.
 
-WorkerBee can use an installed `k1s-workerbee-runtime` package. For source
-development it can also use a sibling `../k1s` checkout. See
-[[Advanced k1s Development|Advanced-k1s-Development]] for that path.
+WorkerBee `1.0.0` uses the exact published `k1s-core==1.0.0` provider. The
+legacy `k1s-workerbee-runtime` distribution must not be installed alongside it.
+For source development, WorkerBee can explicitly use a sibling `../k1s`
+checkout. See [[Advanced k1s Development|Advanced-k1s-Development]] for that
+path.
+
+## Stable Package Setup
+
+```bash
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install 'k1s-workerbee==1.0.0'
+python -m pip check
+workerbee doctor
+```
+
+The [WorkerBee v1](WorkerBee-v1) page also documents the sealed offline
+wheelhouse and transactional standalone installer.
 
 ## Source Checkout Setup
 

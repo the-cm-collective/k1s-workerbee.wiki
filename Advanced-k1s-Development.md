@@ -13,8 +13,8 @@ git/
   k1s-workerbee.wiki/
 ```
 
-WorkerBee prefers the installed `k1s-workerbee-runtime` package. For source
-development it can use a sibling k1s checkout:
+WorkerBee `1.0.0` normally uses the exact installed `k1s-core==1.0.0`
+provider. For deliberate source development it can use a sibling k1s checkout:
 
 ```bash
 export WORKERBEE_K1S_ROOT="$PWD/../k1s"
@@ -40,8 +40,12 @@ restarting the normal background MCP daemon, use:
 
 ```bash
 workerbee mcp stop
-scripts/build_wheelhouse.sh --k1s-root ../k1s --out dist/workerbee-wheelhouse
-uv pip install --python .venv -e '.[dev]' --find-links dist/workerbee-wheelhouse --force-reinstall
+scripts/build_wheelhouse.sh \
+  --k1s-core-wheel "$K1S_CORE_WHEEL" \
+  --dependency-wheelhouse "$DEPENDENCY_WHEELHOUSE" \
+  --out dist/workerbee-wheelhouse
+uv pip install --python .venv --offline -e '.[dev]' \
+  --find-links dist/workerbee-wheelhouse --force-reinstall
 sudo -v && workerbee mcp start
 ```
 
